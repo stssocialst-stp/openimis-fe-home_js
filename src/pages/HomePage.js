@@ -109,25 +109,25 @@ const HomePage = (props) => {
       label: formatMessage("kpi.individuals"),
       value: counts.individuals,
       icon: <PeopleIcon style={{ color: "#0F766E" }} />,
-      route: "/individual/individuals",
+      route: "/individuals",
     },
     {
       label: formatMessage("kpi.households"),
       value: counts.households,
       icon: <HomeWorkIcon style={{ color: "#0F766E" }} />,
-      route: "/individual/groups",
+      route: "/groups",
     },
     {
       label: formatMessage("kpi.openTickets"),
       value: counts.openTickets,
       icon: <ReportProblemIcon style={{ color: "#0F766E" }} />,
-      route: "/grievance/tickets",
+      route: "/tickets",
     },
     {
       label: formatMessage("kpi.pendingPayrolls"),
       value: counts.pendingPayrolls,
       icon: <AccountBalanceWalletIcon style={{ color: "#0F766E" }} />,
-      route: "/payroll/payrolls",
+      route: "/payrolls",
     },
   ];
 
@@ -186,28 +186,28 @@ const HomePage = (props) => {
         <Button
           variant="contained"
           style={{ backgroundColor: "#0F766E", color: "#FFFFFF", textTransform: "none", fontWeight: 600 }}
-          onClick={() => history.push("/individual/individuals/add")}
+          onClick={() => history.push("/individuals/individual")}
         >
           {formatMessage("shortcuts.newIndividual")}
         </Button>
         <Button
           variant="outlined"
           style={{ borderColor: "#E5E7EB", backgroundColor: "#FFFFFF", textTransform: "none" }}
-          onClick={() => history.push("/grievance/tickets/add")}
+          onClick={() => history.push("/ticket/newTicket")}
         >
           {formatMessage("shortcuts.newTicket")}
         </Button>
         <Button
           variant="outlined"
           style={{ borderColor: "#E5E7EB", backgroundColor: "#FFFFFF", textTransform: "none" }}
-          onClick={() => history.push("/payroll/payrolls")}
+          onClick={() => history.push("/payrolls")}
         >
           {formatMessage("shortcuts.payments")}
         </Button>
         <Button
           variant="outlined"
           style={{ borderColor: "#E5E7EB", backgroundColor: "#FFFFFF", textTransform: "none" }}
-          onClick={() => history.push("/tasks_management/tasks")}
+          onClick={() => history.push("/tasks")}
         >
           {formatMessage("shortcuts.tasks")}
         </Button>
