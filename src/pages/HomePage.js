@@ -159,7 +159,7 @@ const HomePage = (props) => {
                     {kpi.label}
                   </Typography>
                   <Typography variant="h4" style={{ color: "#111827", fontWeight: 700, marginTop: 6 }}>
-                    {loading ? "—" : kpi.value}
+                    {loading ? "—" : new Intl.NumberFormat("pt-PT").format(kpi.value || 0)}
                   </Typography>
                 </div>
                 <Box
@@ -257,15 +257,22 @@ const HomePage = (props) => {
           <Typography variant="subtitle1" style={{ fontWeight: 600, color: "#111827", marginBottom: 16 }}>
             {formatMessage("chart.title")}
           </Typography>
-          <svg width="100%" height="140" viewBox="0 0 600 140" preserveAspectRatio="none">
+          <svg width="100%" height="160" viewBox="0 0 600 160" preserveAspectRatio="none">
+            {[25, 65, 105].map((gy) => (
+              <line key={gy} x1="15" y1={gy} x2="585" y2={gy} stroke="#E5E7EB" strokeDasharray="3 3" />
+            ))}
             {chartData.map((pt, idx) => {
               const x = idx * 95 + 25;
               const h = Math.max(4, Math.round(((pt.count || 0) / maxVal) * 95));
-              const y = 110 - h;
+              const y = 120 - h;
               return (
                 <g key={pt.month || idx}>
-                  <rect x={x} y={y} width="48" height={h} rx="4" fill="#0F766E" opacity="0.85" />
-                  <text x={x + 24} y="130" textAnchor="middle" fontSize="12" fill="#6B7280">
+                  <title>{`${pt.month}: ${new Intl.NumberFormat("pt-PT").format(pt.count || 0)}`}</title>
+                  <text x={x + 24} y={y - 6} textAnchor="middle" fontSize="11" fontWeight="600" fill="#374151">
+                    {pt.count || 0}
+                  </text>
+                  <rect x={x} y={y} width="48" height={h} rx="4" fill="#0F766E" opacity="0.88" />
+                  <text x={x + 24} y="142" textAnchor="middle" fontSize="12" fill="#6B7280">
                     {pt.month}
                   </text>
                 </g>
