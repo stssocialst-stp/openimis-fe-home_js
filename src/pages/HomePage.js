@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useHistory } from "react-router-dom";
 import {
   Box,
@@ -33,6 +33,7 @@ const cardStyle = {
 };
 
 const HomePage = (props) => {
+  const dispatch = useDispatch();
   const history = useHistory();
   const modulesManager = useModulesManager();
   const { formatMessage } = useTranslations("home", modulesManager);
@@ -50,27 +51,42 @@ const HomePage = (props) => {
     openTickets: 0,
     pendingPayrolls: 0,
   });
+  const [monthlyPayments, setMonthlyPayments] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
     const fetchCounts = async () => {
       try {
-        const res = await graphql(
-          `query HomeDashboardCounts {
-            individuals(first: 1) { totalCount }
-            groups(first: 1) { totalCount }
-            tickets(first: 1) { totalCount }
-            payrolls(first: 1) { totalCount }
-          }`
+        const res = await dispatch(
+          graphql(
+            `query HomeDashboardSummary {
+              dashboardSummary {
+                individualsCount
+                householdsCount
+                openTicketsCount
+                pendingPayrollsCount
+                monthlyPayments {
+                  month
+                  count
+                  amount
+                }
+              }
+            }`,
+            "HOME_DASHBOARD_SUMMARY"
+          )
         );
-        if (mounted && res?.data) {
+        const summary = res?.payload?.data?.dashboardSummary;
+        if (mounted && summary) {
           setCounts({
-            individuals: res.data.individuals?.totalCount ?? 0,
-            households: res.data.groups?.totalCount ?? 0,
-            openTickets: res.data.tickets?.totalCount ?? 0,
-            pendingPayrolls: res.data.payrolls?.totalCount ?? 0,
+            individuals: summary.individualsCount ?? 0,
+            households: summary.householdsCount ?? 0,
+            openTickets: summary.openTicketsCount ?? 0,
+            pendingPayrolls: summary.pendingPayrollsCount ?? 0,
           });
+          if (Array.isArray(summary.monthlyPayments)) {
+            setMonthlyPayments(summary.monthlyPayments);
+          }
         }
       } catch (_e) {
         // graceful fallback to 0
@@ -82,7 +98,7 @@ const HomePage = (props) => {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [dispatch]);
 
   if (enableCustomDashboard) {
     return <Contributions contributionKey="home.HomePage.customDashboard" />;
@@ -115,8 +131,17 @@ const HomePage = (props) => {
     },
   ];
 
-  const months = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"];
-  const bars = [42, 65, 58, 80, 74, 92];
+  const chartData = monthlyPayments.length > 0
+    ? monthlyPayments
+    : [
+        { month: "Jan", count: 0 },
+        { month: "Fev", count: 0 },
+        { month: "Mar", count: 0 },
+        { month: "Abr", count: 0 },
+        { month: "Mai", count: 0 },
+        { month: "Jun", count: 0 },
+      ];
+  const maxVal = Math.max(1, ...chartData.map((d) => d.count || 0));
 
   return (
     <Box p={3} style={{ backgroundColor: "#F7F8FA", minHeight: "calc(100vh - 64px)" }}>
@@ -233,15 +258,15 @@ const HomePage = (props) => {
             {formatMessage("chart.title")}
           </Typography>
           <svg width="100%" height="140" viewBox="0 0 600 140" preserveAspectRatio="none">
-            {bars.map((val, idx) => {
+            {chartData.map((pt, idx) => {
               const x = idx * 95 + 25;
-              const h = val;
+              const h = Math.max(4, Math.round(((pt.count || 0) / maxVal) * 95));
               const y = 110 - h;
               return (
-                <g key={months[idx]}>
+                <g key={pt.month || idx}>
                   <rect x={x} y={y} width="48" height={h} rx="4" fill="#0F766E" opacity="0.85" />
                   <text x={x + 24} y="130" textAnchor="middle" fontSize="12" fill="#6B7280">
-                    {months[idx]}
+                    {pt.month}
                   </text>
                 </g>
               );
