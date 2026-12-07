@@ -1,0 +1,16 @@
+{
+  "home.kpi.individuals": "Individus",
+  "home.kpi.households": "Ménages",
+  "home.kpi.openTickets": "Plaintes Ouvertes",
+  "home.kpi.pendingPayrolls": "Paies en Attente",
+  "home.shortcuts.title": "Raccourcis Rapides",
+  "home.shortcuts.newIndividual": "+ Nouvel Individu",
+  "home.shortcuts.newTicket": "+ Nouvelle Plainte",
+  "home.shortcuts.payments": "Consulter les Paiements",
+  "home.shortcuts.tasks": "Gestion des Tâches",
+  "home.tasks.title": "Mes Tâches",
+  "home.tasks.empty": "Aucune tâche en attente pour le moment.",
+  "home.recent.title": "Activité Récente",
+  "home.recent.empty": "Aucune activité récente enregistrée.",
+  "home.chart.title": "Évolution Mensuelle des Paiements"
+}

@@ -1,6 +1,16 @@
 {
-  "home.HomePageContainer.welcomeMessage": "Welcome {otherNames} {lastName}!",
-  "home.HomePageContainer.messageTitle": "Notice",
-  "home.HomePageContainer.healthFacilityStatus": "Your Hospital Contract is expiring on {date}: (Remaining days: {days})",
-  "home.HomePageContainer.noHealthFacilityAssigned": "User has no Health Facility assigned and there is no information on when the contract will expire."
+  "home.kpi.individuals": "Individuals",
+  "home.kpi.households": "Households",
+  "home.kpi.openTickets": "Open Grievances",
+  "home.kpi.pendingPayrolls": "Pending Payrolls",
+  "home.shortcuts.title": "Quick Actions",
+  "home.shortcuts.newIndividual": "+ New Individual",
+  "home.shortcuts.newTicket": "+ New Grievance",
+  "home.shortcuts.payments": "View Payments",
+  "home.shortcuts.tasks": "Task Management",
+  "home.tasks.title": "My Tasks",
+  "home.tasks.empty": "No pending tasks at the moment.",
+  "home.recent.title": "Recent Activity",
+  "home.recent.empty": "No recent activity recorded.",
+  "home.chart.title": "Monthly Payments Evolution"
 }

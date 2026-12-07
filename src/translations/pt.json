@@ -1,0 +1,16 @@
+{
+  "home.kpi.individuals": "Indivíduos",
+  "home.kpi.households": "Agregados Familiares",
+  "home.kpi.openTickets": "Queixas Abertas",
+  "home.kpi.pendingPayrolls": "Payrolls Pendentes",
+  "home.shortcuts.title": "Atalhos Rápidos",
+  "home.shortcuts.newIndividual": "+ Novo Indivíduo",
+  "home.shortcuts.newTicket": "+ Nova Queixa",
+  "home.shortcuts.payments": "Consultar Pagamentos",
+  "home.shortcuts.tasks": "Gestão de Tarefas",
+  "home.tasks.title": "As minhas tarefas",
+  "home.tasks.empty": "Sem tarefas pendentes no momento.",
+  "home.recent.title": "Recentes",
+  "home.recent.empty": "Sem atividade recente registada.",
+  "home.chart.title": "Evolução de Pagamentos por Mês"
+}
